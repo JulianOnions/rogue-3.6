@@ -380,6 +380,20 @@ struct object {
 };
 
 /*
+ * Daemons and fuses (daemon.c)
+ */
+#define MAXDAEMONS 20
+
+struct delayed_action {
+    int d_type;
+    int (*d_func)();
+    int d_arg;
+    int d_time;
+};
+
+extern struct delayed_action d_list[MAXDAEMONS];
+
+/*
  * Now all the global variables
  */
 
@@ -389,6 +403,10 @@ extern struct linked_list *mlist;		/* List of monsters on the level */
 extern struct thing player;			/* The rogue */
 extern struct stats max_stats;			/* The maximum for the player */
 extern struct monster monsters[26];		/* The initial monster states */
+extern char fung_dmg[16];			/* Violet fungi damage (grows) */
+extern char lvl_mons[27];			/* Monsters by level (genocide) */
+extern char wand_mons[27];			/* Wandering monsters (genocide) */
+extern int wand_between;			/* rollwand() turn counter */
 extern struct linked_list *lvl_obj;		/* List of objects on this level */
 extern struct object *cur_weapon;		/* Which weapon he is weilding */
 extern struct object *cur_armor;		/* What a well dresssed rogue wears */

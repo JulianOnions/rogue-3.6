@@ -90,6 +90,12 @@ WINDOW *mw;
 WINDOW *cw;
 WINDOW *hw;
 
+/*
+ * Violet fungi damage grows each hit (sprintf in fight.c), so it must
+ * live in a writable buffer, not a string literal.
+ */
+char fung_dmg[16] = "000d0";
+
 #define ___ 1
 #define _x {1,1}
 struct monster monsters[26] = {
@@ -100,7 +106,7 @@ struct monster monsters[26] = {
 	{ "dragon",	 100,	ISGREED,{ _x,9000, 10,  -1, ___, "1d8/1d8/3d10" } },
 	/* DBM: changed damage for floating eye from 0d0 to 1d1. */
 	{ "floating eye",0,	0,	{ _x, 10,   1,   9, ___, "1d1" } },
-	{ "violet fungi",0,	ISMEAN,	{ _x, 85,   8,   3, ___, "000d0" } },
+	{ "violet fungi",0,	ISMEAN,	{ _x, 85,   8,   3, ___, fung_dmg } },
 	{ "gnome",	 10,	0,	{ _x,  8,   1,   5, ___, "1d6" } },
 	{ "hobgoblin",	 0,	ISMEAN,	{ _x,  3,   1,   5, ___, "1d8" } },
 	{ "invisible stalker",0,ISINVIS,{ _x,120,   8,   3, ___, "4d4" } },
