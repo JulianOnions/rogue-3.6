@@ -27,6 +27,69 @@ int total = 0, no_food = 0, count = 0, fung_hit = 0, quiet = 0;
 int food_left = HUNGERTIME, group = 1, hungry_state = 0;
 int lastscore = -1;
 
+extern int max_hp;                              /* Player's max hit points */
+int total; 
+int a_chances[MAXARMORS];
+int a_class[MAXARMORS];
+int lastscore;                            
+int no_food;         
+int seed;            
+int count;         
+int dnum; 
+int quiet;         
+int max_level;        
+int food_left;     
+int group;           
+int hungry_state;
+int ntraps; 
+int no_move;
+int max_hp;
+
+char *p_colors[MAXPOTIONS];
+char prbuf[81];
+char take;
+char runch;
+
+struct room rooms[MAXROOMS];
+struct thing player;
+struct stats max_stats;
+struct object *cur_ring[2];
+struct object *cur_armor;
+struct object *cur_weapon;
+struct trap traps[MAXTRAPS];
+struct room *oldrp;
+
+char *ws_type[MAXSTICKS];
+char *r_stones[MAXRINGS];
+char *ws_made[MAXSTICKS]; 
+char home[80];
+char *r_guess[MAXRINGS];         /* Players guess at what ring is */
+char *ws_guess[MAXSTICKS];       /* Players guess at what wand is */
+char *p_guess[MAXPOTIONS];
+char fruit[80];
+char *s_names[MAXSCROLLS];
+char file_name[80];
+char home[80]; 
+char whoami[80]; 
+char huh[80];
+
+bool s_know[MAXSCROLLS];         /* Does he know what a scroll does */
+bool p_know[MAXPOTIONS];         /* Does he know what a potion does */
+bool r_know[MAXRINGS];                   /* Does he know what a ring does */
+char *s_guess[MAXSCROLLS];
+bool ws_know[MAXSTICKS];         /* Does he know what a stick does */
+bool amulet;                             /* He found the amulet */
+bool in_shell; 
+bool after; 
+bool waswizard;                          /* Was a wizard sometime */
+bool askme;                              /* Ask about unidentified things */
+coord oldpos; 
+coord delta;
+
+WINDOW *mw;
+WINDOW *cw;
+WINDOW *hw;
+
 #define ___ 1
 #define _x {1,1}
 struct monster monsters[26] = {
@@ -464,7 +527,7 @@ init_materials()
     badcheck("sticks", ws_magic, MAXSTICKS);
 }
 
-badcheck(name, magic, bound)
+void badcheck(name, magic, bound)
 char *name;
 register struct magic_item *magic;
 register int bound;

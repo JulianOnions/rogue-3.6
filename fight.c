@@ -94,7 +94,7 @@ attack(mp)
 register struct thing *mp;
 {
     register char *mname;
-
+    int retval = 0;
     /*
      * Since this is an attack, stop running and any healing that was
      * going on at the time.
@@ -208,6 +208,8 @@ register struct thing *mp;
 		    if (purse != lastpurse)
 			msg("Your purse feels lighter");
 		    removeM(&mp->t_pos, find_mons(mp->t_pos.y, mp->t_pos.x));
+		    mp = NULL;
+		    retval = 1;
 		}
 		when 'N':
 		{
@@ -233,6 +235,7 @@ register struct thing *mp;
 
 			obj = (struct object *) ldata(steal);
 			removeM(&mp->t_pos, find_mons(mp->t_pos.y, mp->t_pos.x));
+			mp = NULL;
 			if (obj->o_count > 1 && obj->o_group == 0)
 			{
 			    register int oc;
@@ -250,6 +253,7 @@ register struct thing *mp;
 			}
 			inpack--;
 		    }
+		    retval = 1;
 		}
 		otherwise:
 		    break;
@@ -269,15 +273,19 @@ register struct thing *mp;
      * Check to see if this is a regenerating monster and let it heal if
      * it is.
      */
-    if (on(*mp, ISREGEN) && rnd(100) < 33)
+    if (mp && on(*mp, ISREGEN) && rnd(100) < 33)
 	mp->t_stats.s_hpt++;
     if (fight_flush)
     {
+	crmode();
+#if 0
 	raw();	/* flush typeahead */
 	noraw();
+#endif
     }
     count = 0;
     status();
+    return retval;
 }
 
 /*
@@ -607,7 +615,7 @@ register char *mname;
 /*
  * remove a monster from the screen
  */
-removeM(mp, item)
+void removeM(mp, item)
 register coord *mp;
 register struct linked_list *item;
 {
@@ -705,10 +713,6 @@ bool pr;
      * Empty the monsters pack
      */
     pitem = tp->t_pack;
-    /*
-     * Get rid of the monster.
-     */
-    removeM(&tp->t_pos, item);
     while (pitem != NULL)
     {
 	register struct object *obj;
@@ -720,4 +724,8 @@ bool pr;
 	fall(pitem, FALSE);
 	pitem = nexti;
     }
+    /*
+     * Get rid of the monster.
+     */
+    removeM(&tp->t_pos, item);
 }

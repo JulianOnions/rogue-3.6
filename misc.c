@@ -216,7 +216,7 @@ int x;
  *	She wants to eat something, so let her try
  */
 
-eat()
+void eat()
 {
     register struct linked_list *item;
     register struct object *obj;
@@ -233,11 +233,6 @@ eat()
 	return;
     }
     inpack--;
-    if (--obj->o_count < 1)
-    {
-	detach(pack, item);
-	discard(item);
-    }
     if (obj->o_which == 1)
 	msg("My, that was a yummy %s", fruit);
     else
@@ -249,11 +244,16 @@ eat()
 	}
 	else
 	    msg("Yum, that tasted good");
+    if (obj == cur_weapon)
+	cur_weapon = NULL;
+    if (--obj->o_count < 1)
+    {
+	detach(pack, item);
+	discard(item);
+    }
     if ((food_left += HUNGERTIME + rnd(400) - 200) > STOMACHSIZE)
 	food_left = STOMACHSIZE;
     hungry_state = 0;
-    if (obj == cur_weapon)
-	cur_weapon = NULL;
 }
 
 /*

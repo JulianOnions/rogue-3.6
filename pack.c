@@ -2,6 +2,7 @@
 #include <ctype.h>
 #include "rogue.h"
 
+char pack_char(struct object *obj);
 /*
  * Routines to deal with the pack
  *
@@ -13,9 +14,8 @@
  *	Pick up an object and add it to the pack.  If the argument is non-null
  * use it as the linked_list pointer instead of gettting it off the ground.
  */
-add_pack(item, silent)
-register struct linked_list *item;
-bool silent;
+void add_pack(struct linked_list *item,
+bool silent)
 {
     register struct linked_list *ip, *lp;
     register struct object *obj, *op;
@@ -185,7 +185,7 @@ picked_up:
  * inventory:
  *	list what is in the pack
  */
-inventory(list, type)
+int inventory(list, type)
 struct linked_list *list;
 int type;
 {
@@ -264,7 +264,7 @@ int type;
  * pick_up:
  *	Add something to characters pack.
  */
-pick_up(ch)
+void pick_up(ch)
 char ch;
 {
     switch(ch)
@@ -291,7 +291,7 @@ char ch;
  * picky_inven:
  *	Allow player to inventory a single item
  */
-picky_inven()
+void picky_inven()
 {
     register struct linked_list *item;
     register char ch, mch;
@@ -381,7 +381,7 @@ int type;
     return NULL;
 }
 
-pack_char(obj)
+char pack_char(obj)
 register struct object *obj;
 {
     register struct linked_list *item;

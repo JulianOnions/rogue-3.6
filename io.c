@@ -17,7 +17,7 @@ static char msgbuf[BUFSIZ];
 static int newpos = 0;
 
 /*VARARGS1*/
-msg(char *fmt, ...)
+void msg(char *fmt, ...)
 {
     va_list ap;
     /*
@@ -42,7 +42,7 @@ msg(char *fmt, ...)
 /*
  * add things to the current message
  */
-addmsg(char *fmt, ...)
+void addmsg(char *fmt, ...)
 {
     va_list ap;
     va_start(ap, fmt);
@@ -54,7 +54,7 @@ addmsg(char *fmt, ...)
  * Display a new msg (giving him a chance to see the previous one if it
  * is up there with the --More--)
  */
-endmsg()
+void endmsg()
 {
     strcpy(huh, msgbuf);
     if (mpos)
@@ -71,12 +71,12 @@ endmsg()
     draw(cw);
 }
 
-doadd(char *fmt, va_list ap)
+void doadd(char *fmt, va_list ap)
 {
-    static FILE junk;
 
     vsprintf(&msgbuf[newpos], fmt, ap);
 #if 0
+    static FILE junk;
     /*
      * Do the printf into buf
      */
@@ -94,7 +94,7 @@ doadd(char *fmt, va_list ap)
  *	returns true if it is ok to step on ch
  */
 
-step_ok(ch)
+int step_ok(int ch)
 {
     switch (ch)
     {
@@ -114,7 +114,7 @@ step_ok(ch)
  *	getchar.
  */
 
-readchar()
+int readchar()
 {
     char c;
 
@@ -144,7 +144,7 @@ char ch;
  *	Display the important stats line.  Keep the cursor where it was.
  */
 
-status()
+void status()
 {
     register int oy, ox, temp;
     register char *pb;
@@ -213,8 +213,7 @@ status()
  *	Sit around until the guy types the right key
  */
 
-wait_for(ch)
-register char ch;
+void wait_for(char ch)
 {
     register char c;
 
@@ -231,9 +230,7 @@ register char ch;
  *	function used to display a window and wait before returning
  */
 
-show_win(scr, message)
-register WINDOW *scr;
-char *message;
+void show_win(register WINDOW *scr, char *message)
 {
     mvwaddstr(scr, 0, 0, message);
     touchwin(scr);

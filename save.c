@@ -22,7 +22,11 @@ char *sbrk();
 
 STAT sbuf;
 
-save_game()
+void encwrite(char *start, unsigned int size, FILE *outf);
+int encread(char *start, unsigned int size, int inf);
+void auto_save();
+
+int save_game()
 {
     register FILE *savef;
     register int c;
@@ -75,7 +79,7 @@ gotfile:
  * automatically save a file.  This is used if a HUP signal is
  * recieved
  */
-auto_save()
+void auto_save()
 {
     register FILE *savef;
     register int i;
@@ -90,7 +94,7 @@ auto_save()
 /*
  * write the saved game on the file
  */
-save_file(savef)
+void save_file(savef)
 register FILE *savef;
 {
     wmove(cw, LINES-1, 0);
@@ -103,7 +107,7 @@ register FILE *savef;
     fclose(savef);
 }
 
-restore(file, envp)
+int restore(file, envp)
 register char *file;
 char **envp;
 {
@@ -187,49 +191,40 @@ char **envp;
     srand(getpid());
     playit();
     /*NOTREACHED*/
+    return FALSE;
 }
 
 /*
  * perform an encrypted write
  */
-encwrite(start, size, outf)
-register char *start;
-unsigned int size;
-register FILE *outf;
-{
-    register char *ep;
+void encwrite(char *start, unsigned int size, FILE *outf) {
+  register char *ep;
 
-    ep = encstr;
+  ep = encstr;
 
-    while (size--)
-    {
-	putc(*start++ ^ *ep++, outf);
-	if (*ep == '\0')
-	    ep = encstr;
-    }
+  while (size--) {
+    putc(*start++ ^ *ep++, outf);
+    if (*ep == '\0')
+      ep = encstr;
+  }
 }
 
 /*
  * perform an encrypted read
  */
-encread(start, size, inf)
-register char *start;
-unsigned int size;
-register int inf;
-{
-    register char *ep;
-    register int read_size;
+int encread(char *start, unsigned int size, int inf) {
+  register char *ep;
+  register int read_size;
 
-    if ((read_size = read(inf, start, size)) == -1 || read_size == 0)
-	return read_size;
-
-    ep = encstr;
-
-    while (size--)
-    {
-	*start++ ^= *ep++;
-	if (*ep == '\0')
-	    ep = encstr;
-    }
+  if ((read_size = read(inf, start, size)) == -1 || read_size == 0)
     return read_size;
+
+  ep = encstr;
+
+  while (size--) {
+    *start++ ^= *ep++;
+    if (*ep == '\0')
+      ep = encstr;
+  }
+  return read_size;
 }

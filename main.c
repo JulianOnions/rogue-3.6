@@ -13,6 +13,8 @@
 #include "machdep.h"
 #include "rogue.h"
 
+/* make a core dump */
+#define DUMP
 #ifdef CHECKTIME
 static int num_checks;		/* times we've gone over in checkout() */
 #endif
@@ -252,8 +254,11 @@ tstp()
     clearok(curscr, TRUE);
     touchwin(cw);
     draw(cw);
+    crmode();
+#if 0
     raw();	/* flush input */
     noraw();
+#endif
 }
 # endif
 
@@ -296,7 +301,7 @@ setup()
 	num_checks = 0;
     }
 #endif
-    crmode();				/* Cbreak mode */
+    cbreak();				/* Cbreak mode */
     noecho();				/* Echo off */
 }
 
@@ -306,7 +311,7 @@ setup()
  * refreshing things and looking at the proper times.
  */
 
-playit()
+void playit()
 {
     register char *opts;
 
