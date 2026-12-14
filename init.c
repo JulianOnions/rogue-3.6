@@ -27,6 +27,75 @@ int total = 0, no_food = 0, count = 0, fung_hit = 0, quiet = 0;
 int food_left = HUNGERTIME, group = 1, hungry_state = 0;
 int lastscore = -1;
 
+extern int max_hp;                              /* Player's max hit points */
+int total; 
+int a_chances[MAXARMORS];
+int a_class[MAXARMORS];
+int lastscore;                            
+int no_food;         
+int seed;            
+int count;         
+int dnum; 
+int quiet;         
+int max_level;        
+int food_left;     
+int group;           
+int hungry_state;
+int ntraps; 
+int no_move;
+int max_hp;
+
+char *p_colors[MAXPOTIONS];
+char prbuf[81];
+char take;
+char runch;
+
+struct room rooms[MAXROOMS];
+struct thing player;
+struct stats max_stats;
+struct object *cur_ring[2];
+struct object *cur_armor;
+struct object *cur_weapon;
+struct trap traps[MAXTRAPS];
+struct room *oldrp;
+
+char *ws_type[MAXSTICKS];
+char *r_stones[MAXRINGS];
+char *ws_made[MAXSTICKS]; 
+char home[80];
+char *r_guess[MAXRINGS];         /* Players guess at what ring is */
+char *ws_guess[MAXSTICKS];       /* Players guess at what wand is */
+char *p_guess[MAXPOTIONS];
+char fruit[80];
+char *s_names[MAXSCROLLS];
+char file_name[80];
+char home[80]; 
+char whoami[80]; 
+char huh[80];
+
+bool s_know[MAXSCROLLS];         /* Does he know what a scroll does */
+bool p_know[MAXPOTIONS];         /* Does he know what a potion does */
+bool r_know[MAXRINGS];                   /* Does he know what a ring does */
+char *s_guess[MAXSCROLLS];
+bool ws_know[MAXSTICKS];         /* Does he know what a stick does */
+bool amulet;                             /* He found the amulet */
+bool in_shell; 
+bool after; 
+bool waswizard;                          /* Was a wizard sometime */
+bool askme;                              /* Ask about unidentified things */
+coord oldpos; 
+coord delta;
+
+WINDOW *mw;
+WINDOW *cw;
+WINDOW *hw;
+
+/*
+ * Violet fungi damage grows each hit (sprintf in fight.c), so it must
+ * live in a writable buffer, not a string literal.
+ */
+char fung_dmg[16] = "000d0";
+
 #define ___ 1
 #define _x {1,1}
 struct monster monsters[26] = {
@@ -37,7 +106,7 @@ struct monster monsters[26] = {
 	{ "dragon",	 100,	ISGREED,{ _x,9000, 10,  -1, ___, "1d8/1d8/3d10" } },
 	/* DBM: changed damage for floating eye from 0d0 to 1d1. */
 	{ "floating eye",0,	0,	{ _x, 10,   1,   9, ___, "1d1" } },
-	{ "violet fungi",0,	ISMEAN,	{ _x, 85,   8,   3, ___, "000d0" } },
+	{ "violet fungi",0,	ISMEAN,	{ _x, 85,   8,   3, ___, fung_dmg } },
 	{ "gnome",	 10,	0,	{ _x,  8,   1,   5, ___, "1d6" } },
 	{ "hobgoblin",	 0,	ISMEAN,	{ _x,  3,   1,   5, ___, "1d8" } },
 	{ "invisible stalker",0,ISINVIS,{ _x,120,   8,   3, ___, "4d4" } },
@@ -464,7 +533,7 @@ init_materials()
     badcheck("sticks", ws_magic, MAXSTICKS);
 }
 
-badcheck(name, magic, bound)
+void badcheck(name, magic, bound)
 char *name;
 register struct magic_item *magic;
 register int bound;

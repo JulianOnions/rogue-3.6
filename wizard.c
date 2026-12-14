@@ -157,8 +157,11 @@ teleport()
     }
     count = 0;
     running = FALSE;
+    crmode();
+#if 0
     raw();		/* flush typeahead */
     noraw();
+#endif
     return rm;
 }
 

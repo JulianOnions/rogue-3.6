@@ -384,8 +384,8 @@ register struct object *obj;
     if (!(obj->o_flags & ISKNOW))
 	buf[0] = '\0';
     else if (terse)
-	sprintf(buf, " [%d]", obj->o_charges);
+	snprintf(buf, sizeof(buf), " [%d]", obj->o_charges);
     else
-	sprintf(buf, " [%d charges]", obj->o_charges);
+	snprintf(buf, sizeof(buf), " [%d charges]", obj->o_charges);
     return buf;
 }

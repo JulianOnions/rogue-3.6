@@ -3,7 +3,7 @@
  * @(#)armor.c	3.9 (Berkeley) 6/15/81
  */
 
-#include "curses.h"
+#include <curses.h>
 #include "rogue.h"
 
 /*
@@ -11,7 +11,7 @@
  *	The player wants to wear something, so let him/her put it on.
  */
 
-wear()
+void wear()
 {
     register struct linked_list *item;
     register struct object *obj;
@@ -48,7 +48,7 @@ wear()
  *	Get the armor off of the players back
  */
 
-take_off()
+void take_off()
 {
     register struct object *obj;
 
@@ -75,7 +75,7 @@ take_off()
  *	Do nothing but let other things happen
  */
 
-waste_time()
+void waste_time()
 {
     do_daemons(BEFORE);
     do_fuses(BEFORE);

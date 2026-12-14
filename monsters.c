@@ -11,8 +11,9 @@
 /*
  * List of monsters in rough order of vorpalness
  */
-static char *lvl_mons =  "KJBSHEAOZGLCRQNYTWFIXUMVDP";
-static char *wand_mons = "KJBSH AOZG CRQ Y W IXU V  ";
+/* Arrays, not string literals: genocide() writes into them */
+char lvl_mons[27] =  "KJBSHEAOZGLCRQNYTWFIXUMVDP";
+char wand_mons[27] = "KJBSH AOZG CRQ Y W IXU V  ";
 
 /*
  * randmonster:

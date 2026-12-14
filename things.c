@@ -7,6 +7,7 @@
 
 #include "curses.h"
 #include <ctype.h>
+#include <string.h>
 #include "rogue.h"
 
 /*
@@ -134,7 +135,7 @@ register bool drop;
  * money:
  *	Add to characters purse
  */
-money()
+void money()
 {
     register struct room *rp;
 
@@ -160,7 +161,7 @@ money()
  * drop:
  *	put something down
  */
-drop()
+void drop()
 {
     register char ch;
     register struct linked_list *obj, *nobj;
@@ -206,7 +207,7 @@ drop()
 /*
  * do special checks for dropping or unweilding|unwearing|unringing
  */
-dropcheck(op)
+int dropcheck(op)
 register struct object *op;
 {
     str_t save_max;
@@ -348,7 +349,7 @@ new_thing()
 /*
  * pick an item out of a list of nitems possible magic items
  */
-pick_one(magic, nitems)
+int pick_one(magic, nitems)
 register struct magic_item *magic;
 int nitems;
 {

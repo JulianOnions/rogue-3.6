@@ -299,8 +299,12 @@ register coord *tc;
 	    else
 		msg("A small dart whizzes by your ear and vanishes.");
     }
+#if 0
     raw();	/* flush typeahead */
     noraw();
+#else
+    crmode();
+#endif
     return(ch);
 }
 

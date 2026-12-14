@@ -3,3 +3,6 @@ a.out
 .vscode
 rogue
 lib/
+asn.log.*
+.clangd/
+.gdb_history
